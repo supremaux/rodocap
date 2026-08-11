@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Rodocap Pneus, Recapagens e Truck-Center | Protótipo Oficial</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Condensed:ital,wght@1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Unsplash  -->
+    <link rel="preconnect" href="https://images.unsplash.com" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              rodocap: {
+                navy: "#051329",
+                blue: "#0B2B5C",
+                brand: "#0052CC",
+                gold: "#FFB800",
+                yellow: "#EAB308",
+                hover: "#003D99",
+                darkBg: "#0A0E17",
+                cardBg: "#111827",
+                lightBg: "#F8FAFC",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              heading: ['"Roboto Condensed"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      .font-heading-italic {
+        font-family: "Roboto Condensed", sans-serif;
+        font-weight: 900;
+        font-style: italic;
+      }
+      /* Glassmorphism custom styles */
+      .glass-header {
+        background: rgba(5, 19, 41, 0.92);
+        backdrop-filter: blur(12px);
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-rodocap-darkBg text-slate-100 font-sans antialiased custom-scrollbar selection:bg-rodocap-gold selection:text-slate-900"
+  >
+    <!-- TOP BAR (INFO & FILIAIS) -->
+    <div
+      class="bg-slate-950 text-xs text-slate-400 py-2 px-4 border-b border-slate-800"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2"
+      >
+        <div class="flex items-center gap-4 flex-wrap">
+          <span class="flex items-center gap-1 text-emerald-400 font-medium">
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+            ></span>
+            Atendimento Frotista e Borracharia 24h
+          </span>
+          <span class="hidden md:inline text-slate-600">|</span>
+          <span class="hidden md:flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rodocap-gold"></i>
+            Matriz: Campo Grande/MS • Filiais: Três Lagoas/MS e Itajaí/SC
+          </span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="tel:06733980800"
+            class="hover:text-white transition flex items-center gap-1"
+          >
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-rodocap-gold"></i>
+            (67) 3398-0800
+          </a>
+          <a
+            href="https://www.instagram.com/rodocap_pneus/"
+            target="_blank"
+            rel="noopener"
+            class="hover:text-rodocap-gold transition flex items-center gap-1"
+          >
+            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+            @rodocap_pneus
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header
+      class="sticky top-0 z-40 glass-header border-b border-slate-800/80 transition-all"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
+      >
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <img
+            src="https://res.cloudinary.com/dnzfvkgag/image/upload/v1786468177/logo-rodocap_nhtfva.png"
+            alt="Rodocap Pneus e Recapagens"
+            class="h-12 w-auto object-contain transition transform group-hover:scale-105"
+            onerror="
+              this.src = 'https://placehold.co/180x60/0B2B5C/FFF?text=RODOCAP'
+            "
+            loading="lazy"
+            decoder="async"
+            fetchpriority="low"
+          />
+        </a>
+
+        <!-- Desktop Menu (Blind Links pointing to sections or dummy anchors) -->
+        <nav
+          class="hidden lg:flex items-center space-x-8 text-sm font-semibold tracking-wide"
+        >
+          <a
+            href="#"
+            class="text-rodocap-gold border-b-2 border-rodocap-gold pb-1"
+            >Home</a
+          >
+          <a
+            href="#produtos"
+            class="text-slate-300 hover:text-rodocap-gold transition pb-1"
+            >Produtos & Pneus</a
+          >
+          <a
+            href="#recapagem"
+            class="text-slate-300 hover:text-rodocap-gold transition pb-1"
+            >Recapagem Michelin</a
+          >
+          <a
+            href="#unidades"
+            class="text-slate-300 hover:text-rodocap-gold transition pb-1"
+            >Unidades</a
+          >
+          <a
+            href="#quem-somos"
+            class="text-slate-300 hover:text-rodocap-gold transition pb-1"
+            >Quem Somos</a
+          >
+          <a
+            href="#contato"
+            class="text-slate-300 hover:text-rodocap-gold transition pb-1"
+            >Contato</a
+          >
+        </nav>
+
+        <!-- Actions / Quote Basket Trigger -->
+        <div class="flex items-center gap-3">
+          <button
+            id="open-cart-btn"
+            onclick="toggleCartDrawer()"
+            class="relative bg-rodocap-blue hover:bg-rodocap-brand text-white px-4 py-2.5 rounded-xl flex items-center gap-2.5 transition border border-blue-500/30 shadow-lg shadow-blue-950/50"
+          >
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-rodocap-gold"></i>
+            <span class="hidden sm:inline font-bold text-sm"
+              >Lista de Cotação</span
+            >
+            <span
+              id="cart-counter"
+              class="bg-rodocap-gold text-slate-950 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center"
+              >0</span
+            >
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2 text-slate-300 hover:text-white"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden border-t border-slate-800 bg-rodocap-navy px-4 py-4 space-y-3"
+      >
+        <a
+          href="#"
+          class="block text-rodocap-gold font-bold py-2 border-b border-slate-800"
+          >Home</a
+        >
+        <a
+          href="#produtos"
+          class="block text-slate-300 hover:text-white py-2 border-b border-slate-800"
+          >Produtos & Pneus</a
+        >
+        <a
+          href="#recapagem"
+          class="block text-slate-300 hover:text-white py-2 border-b border-slate-800"
+          >Recapagem Michelin</a
+        >
+        <a
+          href="#unidades"
+          class="block text-slate-300 hover:text-white py-2 border-b border-slate-800"
+          >Unidades</a
+        >
+        <a
+          href="#quem-somos"
+          class="block text-slate-300 hover:text-white py-2 border-b border-slate-800"
+          >Quem Somos</a
+        >
+        <a href="#contato" class="block text-slate-300 hover:text-white py-2"
+          >Contato</a
+        >
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section
+      class="relative min-h-[580px] lg:min-h-[660px] flex items-center overflow-hidden bg-slate-950"
+    >
+      <!-- Background Overlay Image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1592805144716-feeccccef5ac?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="Caminhões de Carga Rodocap"
+          class="w-full h-full object-cover object-center opacity-25"
+          onerror="
+            this.src = 'https://placehold.co/1170x580/0B2B5C/FFF?text=RODOCAP'
+          "
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-rodocap-darkBg via-rodocap-darkBg/90 to-transparent"
+        ></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-rodocap-darkBg via-transparent to-transparent"
+        ></div>
+      </div>
+
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center"
+      >
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Badge -->
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/80 border border-blue-500/40 text-blue-300 text-xs font-semibold uppercase tracking-wider"
+          >
+            <i data-lucide="shield-check" class="w-4 h-4 text-rodocap-gold"></i>
+            Matriz Campo Grande MS • Três Lagoas • Itajaí SC
+          </div>
+
+          <!-- Headline -->
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-heading-italic uppercase tracking-wide text-white leading-tight"
+          >
+            A FORÇA QUE MOVE A SUA
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-rodocap-gold via-yellow-400 to-amber-500"
+              >FROTA NA ESTRADA</span
+            >
+          </h1>
+
+          <p
+            class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed"
+          >
+            Revenda autorizada de pneus de alta performance, recapagem com
+            tecnologia Michelin e Truck-Center completo para caminhões e
+            carretas. Menor custo por quilômetro rodado para o seu negócio.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-4">
+            <a
+              href="#produtos"
+              class="bg-gradient-to-r from-rodocap-gold to-yellow-500 hover:from-yellow-400 hover:to-amber-500 text-slate-950 font-black px-8 py-4 rounded-xl text-center shadow-lg shadow-yellow-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-base"
+            >
+              <i data-lucide="search" class="w-5 h-5"></i>
+              VER CATÁLOGO & COTAR
+            </a>
+            <a
+              href="#unidades"
+              class="bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700 px-6 py-4 rounded-xl text-center font-bold transition flex items-center justify-center gap-2"
+            >
+              <i data-lucide="map-pin" class="w-5 h-5 text-rodocap-gold"></i>
+              NOSSAS UNIDADES
+            </a>
+          </div>
+
+          <!-- Stats Highlights -->
+          <div
+            class="pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center sm:text-left"
+          >
+            <div>
+              <p class="text-2xl sm:text-3xl font-heading-italic text-white">
+                20+ ANOS
+              </p>
+              <p class="text-xs text-slate-400 font-medium">
+                De Tradição em Pneus
+              </p>
+            </div>
+            <div>
+              <p
+                class="text-2xl sm:text-3xl font-heading-italic text-rodocap-gold"
+              >
+                3 UNIDADES
+              </p>
+              <p class="text-xs text-slate-400 font-medium">
+                MS & Santa Catarina
+              </p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-heading-italic text-white">
+                100%
+              </p>
+              <p class="text-xs text-slate-400 font-medium">
+                Garantia e Processo Michelin
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Quote Card -->
+        <div
+          class="lg:col-span-5 bg-rodocap-navy/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl relative"
+        >
+          <div
+            class="absolute -top-3 right-6 bg-rodocap-gold text-slate-950 font-black text-xs uppercase px-3 py-1 rounded-md shadow"
+          >
+            Rápido & Prático
+          </div>
+
+          <h3
+            class="text-xl font-heading-italic text-white uppercase tracking-wider mb-2"
+          >
+            Montar Orçamento para Frota
+          </h3>
+          <p class="text-xs text-slate-300 mb-6">
+            Selecione a filial desejada e receba atendimento exclusivo com
+            prazos e condições frotistas.
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <label
+                class="block text-xs font-semibold text-slate-300 uppercase mb-1"
+                >Escolha a Filial de Atendimento</label
+              >
+              <select
+                id="quick-filial-select"
+                onchange="updateSelectedFilial(this.value)"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-rodocap-gold transition"
+              >
+                <option value="Campo Grande - MS (Matriz)">
+                  Campo Grande - MS (Matriz BR-163)
+                </option>
+                <option value="Três Lagoas - MS">Três Lagoas - MS</option>
+                <option value="Itajaí - SC">Itajaí - SC</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-semibold text-slate-300 uppercase mb-1"
+                >Tipo de Necessidade</label
+              >
+              <select
+                id="quick-category-select"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-rodocap-gold transition"
+              >
+                <option value="Pneus Novos de Carga">
+                  Pneus Novos de Carga (Michelin / BFGoodrich)
+                </option>
+                <option value="Recapagem de Pneus">
+                  Serviço de Recapagem Recamic/Bandag
+                </option>
+                <option value="Serviços Truck Center">
+                  Alinhamento, Balanceamento & Borracharia
+                </option>
+                <option value="Outros / Peças">
+                  Peças, Rodas e Acessórios
+                </option>
+              </select>
+            </div>
+
+            <button
+              onclick="scrollToProductsAndFilter()"
+              class="w-full bg-rodocap-brand hover:bg-rodocap-hover text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg"
+            >
+              <i
+                data-lucide="arrow-down-circle"
+                class="w-5 h-5 text-rodocap-gold"
+              ></i>
+              BUSCAR PNEUS NO CATÁLOGO
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIDADES SECTION -->
+    <section id="unidades" class="py-16 bg-slate-900 border-y border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span
+            class="text-rodocap-gold font-bold text-xs uppercase tracking-widest"
+            >Presença Estratégica</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-heading-italic text-white uppercase tracking-wider mt-1"
+          >
+            NOSSAS UNIDADES & TRUCK-CENTER
+          </h2>
+          <p class="text-slate-400 text-sm mt-2">
+            Estruturas preparadas para receber caminhões pesados, carretas e
+            frotas completas com agilidade no atendimento.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Unit 1: Campo Grande -->
+          <div
+            class="bg-rodocap-navy/80 border border-slate-700/80 rounded-2xl p-6 relative flex flex-col justify-between hover:border-rodocap-gold/50 transition"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-2.5 py-1 rounded-md"
+                  >MATRIZ</span
+                >
+                <i data-lucide="truck" class="w-6 h-6 text-rodocap-gold"></i>
+              </div>
+              <h3 class="text-xl font-heading-italic text-white uppercase">
+                Campo Grande - MS
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 flex items-start gap-2">
+                <i
+                  data-lucide="map-pin"
+                  class="w-4 h-4 text-rodocap-gold shrink-0 mt-0.5"
+                ></i>
+                Av. Zilá Corrêa Machado, 6620 - Moreninha / Rita Vieira, BR-163
+                Km 2
+              </p>
+              <p class="text-xs text-slate-400 mt-2 flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-slate-500"></i>
+                Segunda a Sexta: 07:30 às 17:30
+              </p>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between"
+            >
+              <a
+                href="tel:06733980800"
+                class="text-xs font-bold text-white hover:text-rodocap-gold flex items-center gap-1"
+              >
+                <i
+                  data-lucide="phone"
+                  class="w-3.5 h-3.5 text-rodocap-gold"
+                ></i>
+                (67) 3398-0800
+              </a>
+              <button
+                onclick="selectFilialAndNotify('Campo Grande - MS (Matriz)')"
+                class="text-xs bg-slate-800 hover:bg-rodocap-brand text-white px-3 py-1.5 rounded-lg transition font-semibold"
+              >
+                Selecionar
+              </button>
+            </div>
+          </div>
+
+          <!-- Unit 2: Três Lagoas -->
+          <div
+            class="bg-rodocap-navy/80 border border-slate-700/80 rounded-2xl p-6 relative flex flex-col justify-between hover:border-rodocap-gold/50 transition"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="bg-blue-500/10 text-blue-400 border border-blue-500/30 text-xs font-bold px-2.5 py-1 rounded-md"
+                  >FILIAL MS</span
+                >
+                <i data-lucide="wrench" class="w-6 h-6 text-rodocap-gold"></i>
+              </div>
+              <h3 class="text-xl font-heading-italic text-white uppercase">
+                Três Lagoas - MS
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 flex items-start gap-2">
+                <i
+                  data-lucide="map-pin"
+                  class="w-4 h-4 text-rodocap-gold shrink-0 mt-0.5"
+                ></i>
+                Atendimento completo para o bolsão sul-mato-grossense
+              </p>
+              <p class="text-xs text-slate-400 mt-2 flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-slate-500"></i>
+                Segunda a Sexta: 07:30 às 17:30
+              </p>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between"
+            >
+              <a
+                href="https://wa.me/5567998758004?text=Olá,%20atendimento%20Três%20Lagoas"
+                target="_blank"
+                class="text-xs font-bold text-white hover:text-rodocap-gold flex items-center gap-1"
+              >
+                <i
+                  data-lucide="message-circle"
+                  class="w-3.5 h-3.5 text-emerald-400"
+                ></i>
+                WhatsApp Direto
+              </a>
+              <button
+                onclick="selectFilialAndNotify('Três Lagoas - MS')"
+                class="text-xs bg-slate-800 hover:bg-rodocap-brand text-white px-3 py-1.5 rounded-lg transition font-semibold"
+              >
+                Selecionar
+              </button>
+            </div>
+          </div>
+
+          <!-- Unit 3: Itajaí SC -->
+          <div
+            class="bg-rodocap-navy/80 border border-slate-700/80 rounded-2xl p-6 relative flex flex-col justify-between hover:border-rodocap-gold/50 transition"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-bold px-2.5 py-1 rounded-md"
+                  >FILIAL SC</span
+                >
+                <i data-lucide="anchor" class="w-6 h-6 text-rodocap-gold"></i>
+              </div>
+              <h3 class="text-xl font-heading-italic text-white uppercase">
+                Itajaí - SC
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 flex items-start gap-2">
+                <i
+                  data-lucide="map-pin"
+                  class="w-4 h-4 text-rodocap-gold shrink-0 mt-0.5"
+                ></i>
+                Polo Logístico Portuário Santa Catarina
+              </p>
+              <p class="text-xs text-slate-400 mt-2 flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-slate-500"></i>
+                Segunda a Sexta: 07:30 às 17:30
+              </p>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between"
+            >
+              <a
+                href="https://wa.me/5567998758004?text=Olá,%20atendimento%20Itajaí"
+                target="_blank"
+                class="text-xs font-bold text-white hover:text-rodocap-gold flex items-center gap-1"
+              >
+                <i
+                  data-lucide="message-circle"
+                  class="w-3.5 h-3.5 text-emerald-400"
+                ></i>
+                WhatsApp Direto
+              </a>
+              <button
+                onclick="selectFilialAndNotify('Itajaí - SC')"
+                class="text-xs bg-slate-800 hover:bg-rodocap-brand text-white px-3 py-1.5 rounded-lg transition font-semibold"
+              >
+                Selecionar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="produtos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
+      >
+        <div>
+          <span
+            class="text-rodocap-gold font-bold text-xs uppercase tracking-widest"
+            >Catálogo Inteligente de Cotação</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-heading-italic text-white uppercase tracking-wider mt-1"
+          >
+            PNEUS & RECAPAGENS DE CARGA
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">
+            Adicione os itens desejados à sua lista e envie com 1 clique para a
+            filial escolhida.
+          </p>
+        </div>
+
+        <!-- Current Filial Indicator -->
+        <div
+          class="bg-slate-900 border border-slate-800 px-4 py-2.5 rounded-xl flex items-center gap-3"
+        >
+          <i data-lucide="building-2" class="w-5 h-5 text-rodocap-gold"></i>
+          <div class="text-xs">
+            <span class="text-slate-400 block">Cotando para a filial:</span>
+            <strong id="active-filial-badge" class="text-white font-bold"
+              >Campo Grande - MS (Matriz)</strong
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div
+        class="bg-rodocap-navy/60 border border-slate-800 rounded-2xl p-4 mb-8 space-y-4"
+      >
+        <div
+          class="flex flex-col md:flex-row gap-4 justify-between items-center"
+        >
+          <!-- Category Tabs -->
+          <div
+            class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 custom-scrollbar"
+          >
+            <button
+              onclick="filterProducts('all')"
+              id="tab-all"
+              class="cat-btn active bg-rodocap-brand text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition"
+            >
+              Todos os Produtos
+            </button>
+            <button
+              onclick="filterProducts('pneu-novo')"
+              id="tab-pneu-novo"
+              class="cat-btn bg-slate-800 text-slate-300 hover:text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition"
+            >
+              Pneus Novos
+            </button>
+            <button
+              onclick="filterProducts('recapagem')"
+              id="tab-recapagem"
+              class="cat-btn bg-slate-800 text-slate-300 hover:text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition"
+            >
+              Recapagem Michelin / Recamic
+            </button>
+            <button
+              onclick="filterProducts('pecas')"
+              id="tab-pecas"
+              class="cat-btn bg-slate-800 text-slate-300 hover:text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition"
+            >
+              Peças & Acessórios
+            </button>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-72">
+            <input
+              type="text"
+              id="catalog-search"
+              onkeyup="searchProducts()"
+              placeholder="Buscar por medida (ex: 295/80), modelo..."
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rodocap-gold"
+            />
+            <i
+              data-lucide="search"
+              class="w-4 h-4 text-slate-500 absolute left-3 top-2.5"
+            ></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamic Injection JS -->
+      </div>
+    </section>
+
+    <!-- RECAPAGEM MICHELIN HIGHLIGHT SECTION -->
+    <section
+      id="recapagem"
+      class="py-16 bg-slate-900/90 border-t border-slate-800 relative overflow-hidden"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center"
+      >
+        <div class="lg:col-span-6 space-y-6">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold"
+          >
+            <i data-lucide="award" class="w-4 h-4"></i> Tecnologia Refill
+            Michelin & Bandag
+          </div>
+
+          <h2
+            class="text-3xl sm:text-4xl font-heading-italic text-white uppercase tracking-wider"
+          >
+            SÓ A CARCAÇA MICHELIN TEM O REFILL COM
+            <span class="text-rodocap-gold">DESEMPENHO DE PNEU NOVO</span>
+          </h2>
+
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Processo de renovação industrial rigoroso que garante até 3 vidas
+            para a sua carcaça, reduzindo em até 40% o custo por quilômetro da
+            sua frota rodoviária ou urbana.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-start gap-3">
+              <div class="p-1 rounded bg-rodocap-gold text-slate-950 mt-1">
+                <i data-lucide="check" class="w-4 h-4 font-black"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Inspeção por Ultrassom & Raio-X
+                </h4>
+                <p class="text-xs text-slate-400">
+                  Avaliação computadorizada antes da raspagem e vulcanização.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="p-1 rounded bg-rodocap-gold text-slate-950 mt-1">
+                <i data-lucide="check" class="w-4 h-4 font-black"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">
+                  Bandas Originais Recamic / Michelin
+                </h4>
+                <p class="text-xs text-slate-400">
+                  Desenhos exclusivos para tração, piso misto ou eixos livres.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <a
+              href="#produtos"
+              onclick="filterProducts('recapagem')"
+              class="inline-flex items-center gap-2 bg-rodocap-navy hover:bg-slate-800 text-white font-bold border border-slate-700 px-6 py-3 rounded-xl transition text-sm"
+            >
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-rodocap-gold"></i>
+              Ver Opções de Recapagem
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative">
+          <div
+            class="relative rounded-2xl overflow-hidden border border-slate-700 shadow-2xl group"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1608248086047-12d70e2cd870?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Recapagem de Pneus de Caminhão"
+              class="w-full h-[380px] object-cover transition transform group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"
+            ></div>
+            <div
+              class="absolute bottom-6 left-6 right-6 p-4 bg-slate-950/90 border border-slate-800 rounded-xl backdrop-blur-sm"
+            >
+              <p class="text-xs text-rodocap-gold font-bold">
+                Garantia de Qualidade Rodocap
+              </p>
+              <p class="text-sm text-white font-medium mt-0.5">
+                Sua frota roda mais longe, com segurança absoluta e custo
+                reduzido.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEM SOMOS -->
+    <section
+      id="quem-somos"
+      class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+    >
+      <div
+        class="bg-rodocap-navy/40 border border-slate-800 rounded-3xl p-8 sm:p-12"
+      >
+        <div class="max-w-3xl">
+          <span
+            class="text-rodocap-gold font-bold text-xs uppercase tracking-widest"
+            >Sobre a Rodocap</span
+          >
+          <h2 class="text-3xl font-heading-italic text-white uppercase mt-1">
+            MAIS DE DUAS DÉCADAS DE EXCELÊNCIA NO SETOR AUTOMOTIVO DE CARGA
+          </h2>
+          <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+            Fundada em Campo Grande - MS, a
+            <strong>Rodocap Pneus e Recapagens</strong> consolidou-se como
+            referência no atendimento a frotistas, caminhoneiros autônomos e
+            empresas de transporte em todo o Centro-Oeste e Sul do Brasil. Com
+            matriz na BR-163 e unidades estratégicas em Três Lagoas/MS e
+            Itajaí/SC, oferecemos soluções completas em pneumáticos novos,
+            recapagens de alta performance e serviços especializados de
+            Truck-Center.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      id="contato"
+      class="bg-slate-950 border-t border-slate-800 pt-12 pb-8 text-xs text-slate-400"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12"
+      >
+        <div class="space-y-4">
+          <img
+            src="https://res.cloudinary.com/dnzfvkgag/image/upload/v1786468177/logo-rodocap_nhtfva.png"
+            alt="Rodocap Pneus"
+            class="h-10 w-auto"
+          />
+          <p class="text-slate-400">
+            Rodocap Comercio e Representacoes LTDA<br />
+            CNPJ: 05.538.557/0001-02
+          </p>
+          <h5 class="text-slate-400 font-semibold uppercase tracking-wider">
+            AVISO
+          </h5>
+          <p class="text-slate-400">
+            Este site é um protótipo de catálogo inteligente de cotação de pneus
+            e recapagens, desenvolvido para fins de demonstração e apresentação
+            de soluções digitais para o setor automotivo.
+          </p>
+          <div class="flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/rodocap_pneus/"
+              target="_blank"
+              class="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center hover:text-white transition"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-instagram"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/5567998758004"
+              target="_blank"
+              class="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center hover:text-emerald-400 transition"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-whatsapp"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold uppercase text-sm mb-3">
+            Matriz Campo Grande
+          </h4>
+          <p class="leading-relaxed">
+            Av. Zilá Corrêa Machado, 6620 - Moreninha / Rita Vieira<br />
+            Campo Grande - MS, 79065-660<br />
+            Tel: (67) 3398-0800
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold uppercase text-sm mb-3">
+            Filiais Ativas
+          </h4>
+          <p class="leading-relaxed mb-2">
+            <strong class="text-slate-300">Três Lagoas - MS:</strong> Polo
+            Industrial
+          </p>
+          <p class="leading-relaxed">
+            <strong class="text-slate-300">Itajaí - SC:</strong> Polo Portuário
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold uppercase text-sm mb-3">
+            Horário de Funcionamento
+          </h4>
+          <p class="leading-relaxed">
+            Segunda a Sexta: 07:30 - 17:30<br />
+            Sábado: 07:30 - 12:00<br />
+            <span class="text-emerald-400 font-semibold"
+              >Atendimento de emergência 24h</span
+            >
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500"
+      >
+        <p>© 2026 Rodocap Pneus e Recapagens. Todos os direitos reservados.</p>
+        <p class="flex items-center gap-1">
+          Desenvolvimento do Protótipo por
+          <strong class="text-slate-300">Suprema (supremaux.com)</strong>
+        </p>
+      </div>
+    </footer>
+
+    <!-- SLIDE-OVER QUOTE BASKET / DRAWER -->
+    <div
+      id="cart-drawer-overlay"
+      class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden transition-opacity"
+      onclick="toggleCartDrawer()"
+    ></div>
+
+    <div
+      id="cart-drawer"
+      class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-rodocap-navy border-l border-slate-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
+    >
+      <!-- Drawer Header -->
+      <div
+        class="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950"
+      >
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-rodocap-gold"></i>
+          <h3 class="text-lg font-heading-italic text-white uppercase">
+            Sua Cotação de Pneus
+          </h3>
+        </div>
+        <button
+          onclick="toggleCartDrawer()"
+          class="p-2 text-slate-400 hover:text-white rounded-lg"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="p-5 flex-1 overflow-y-auto space-y-4 custom-scrollbar">
+        <!-- Selected Filial Banner -->
+        <div
+          class="bg-blue-950/60 border border-blue-500/30 rounded-xl p-3 flex items-center justify-between text-xs"
+        >
+          <div>
+            <span class="text-slate-400 block">Enviar cotação para:</span>
+            <span id="drawer-filial-name" class="font-bold text-white"
+              >Campo Grande - MS (Matriz)</span
+            >
+          </div>
+          <button
+            onclick="
+              document.getElementById('unidades').scrollIntoView();
+              toggleCartDrawer();
+            "
+            class="text-rodocap-gold underline hover:text-yellow-300 font-medium"
+          >
+            Alterar
+          </button>
+        </div>
+
+        <!-- Items Container -->
+        <div id="cart-items-list" class="space-y-3">
+          <!-- Dynamic cart items -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="cart-empty-state" class="text-center py-12 space-y-3">
+          <i
+            data-lucide="package-open"
+            class="w-12 h-12 text-slate-600 mx-auto"
+          ></i>
+          <p class="text-slate-400 text-sm">Sua lista de cotação está vazia.</p>
+          <p class="text-xs text-slate-500">
+            Navegue pelos pneus no catálogo e clique em "Adicionar à Cotação".
+          </p>
+        </div>
+
+        <!-- Form Data -->
+        <div
+          id="quote-form-section"
+          class="hidden pt-4 border-t border-slate-800 space-y-3"
+        >
+          <h4 class="text-xs font-bold uppercase text-slate-300">
+            Dados para Atendimento (Opcional)
+          </h4>
+          <div>
+            <input
+              type="text"
+              id="buyer-name"
+              placeholder="Seu Nome ou da Sua Empresa / Frota"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-rodocap-gold"
+            />
+          </div>
+          <div>
+            <input
+              type="text"
+              id="buyer-phone"
+              placeholder="WhatsApp para Contato Ex: (67) 99999-9999"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-rodocap-gold"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer / Send CTA -->
+      <div class="p-5 border-t border-slate-800 bg-slate-950 space-y-3">
+        <button
+          id="send-whatsapp-btn"
+          onclick="sendQuoteToWhatsApp()"
+          disabled
+          class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 text-sm"
+        >
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          ENVIAR COTAÇÃO PELO WHATSAPP
+        </button>
+        <p class="text-[11px] text-slate-500 text-center">
+          Ao clicar, o WhatsApp será aberto com os produtos selecionados
+          formatados para a equipe comercial.
+        </p>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 z-50 bg-slate-900 border border-rodocap-gold text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300"
+    >
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+      <span id="toast-message" class="text-xs font-medium"
+        >Item adicionado à cotação!</span
+      >
+    </div>
+
+    <script>
+      // PRODUCT DATABASE (Truck tires, recapagem, truck center parts)
+      const products = [
+        {
+          id: "p1",
+          title: "Pneu Michelin 295/80R22.5 X MULTI Z2",
+          category: "pneu-novo",
+          application: "Rodoviário / Regional • Direcional e Livre",
+          specs: "Aro 22.5 | Carga Máx 3.550kg | Alta Quilometragem",
+          tag: "Mais Vendido",
+          image:
+            "https://images.unsplash.com/photo-1578844251758-2f71da64c96f?q=80&w=600&auto=format&fit=crop",
+        },
+        {
+          id: "p2",
+          title: "Pneu BFGoodrich 295/80R22.5 Route Control D",
+          category: "pneu-novo",
+          application: "Eixo de Tração • Longa Distância",
+          specs: "Aro 22.5 | Trativo | Elevada Aderência no Molhado",
+          tag: "Tração Forte",
+          image:
+            "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=600&auto=format&fit=crop",
+        },
+        {
+          id: "p3",
+          title: "Recapagem Recamic Multi D (Tecnologia Michelin)",
+          category: "recapagem",
+          application: "Banda de Tração para Carcaças de Carga",
+          specs: "Profundidade 19mm | Composto de Alta Durabilidade",
+          tag: "Economia Frota",
+          image:
+            "https://images.unsplash.com/photo-1591419478162-a4dd21b7ec0a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        },
+        {
+          id: "p4",
+          title: "Pneu Michelin 12.00R20 Works HD",
+          category: "pneu-novo",
+          application: "Uso Misto / Fora de Estrada (Mineração & Canavieiro)",
+          specs: "Aro 20 | Construção Robusta Extra Resistente",
+          tag: "Severo Misto",
+          image:
+            "https://images.unsplash.com/photo-1578844251758-2f71da64c96f?q=80&w=600&auto=format&fit=crop",
+        },
+        {
+          id: "p5",
+          title: "Banda Recapagem Refill Michelin M22",
+          category: "recapagem",
+          application: "Renovação Premium com Borracha Original",
+          specs: "Desenho de Biscoito Direcional | Rendimento de Novo",
+          tag: "Garantia Michelin",
+          image:
+            "https://plus.unsplash.com/premium_photo-1661963986760-6e0213e25927?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        },
+        {
+          id: "p6",
+          title: "Roda de Alumínio Alcoa 22.5 x 8.25 (Sem Câmara)",
+          category: "pecas",
+          application: "Caminhões e Carretas de Carga Pesada",
+          specs: "Forjada em Alumínio | Redução de Peso na Frota",
+          tag: "Alta Performance",
+          image:
+            "https://plus.unsplash.com/premium_photo-1694014985295-8ff0d50718cb?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        },
+      ];
+
+      // STATE MANAGERS
+      let cart = [];
+      let activeCategory = "all";
+      let selectedFilial = "Campo Grande - MS (Matriz)";
+
+      // INITIALIZATION
+      window.addEventListener("DOMContentLoaded", () => {
+        renderProducts(products);
+        lucide.createIcons();
+      });
+
+      // RENDER PRODUCTS
+      function renderProducts(items) {
+        const container = document.getElementById("product-grid");
+        if (items.length === 0) {
+          container.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-400">
+                        Nenhum produto encontrado com o termo buscado.
+                    </div>
+                `;
+          return;
+        }
+
+        container.innerHTML = items
+          .map(
+            (item) => `
+                <div class="bg-rodocap-cardBg border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-48 overflow-hidden bg-slate-950">
+                            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-rodocap-cardBg via-transparent to-transparent"></div>
+                            <span class="absolute top-3 right-3 bg-rodocap-navy/90 border border-slate-700 text-rodocap-gold text-[10px] font-bold uppercase px-2.5 py-1 rounded-md">
+                                ${item.tag}
+                            </span>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div class="p-5 space-y-2">
+                            <span class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold block">${item.application}</span>
+                            <h3 class="text-lg font-heading-italic text-white uppercase leading-snug">${item.title}</h3>
+                            <p class="text-xs text-slate-400">${item.specs}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="p-5 pt-0">
+                        <button onclick="addToCart('${item.id}')" class="w-full bg-slate-800 hover:bg-rodocap-brand text-white font-bold py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-2 border border-slate-700 hover:border-blue-500">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-rodocap-gold"></i>
+                            ADICIONAR À COTAÇÃO
+                        </button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+
+        lucide.createIcons();
+      }
+
+      // CATEGORY FILTERING
+      function filterProducts(category) {
+        activeCategory = category;
+
+        // Toggle active styles on buttons
+        document.querySelectorAll(".cat-btn").forEach((btn) => {
+          btn.classList.remove("bg-rodocap-brand", "text-white");
+          btn.classList.add("bg-slate-800", "text-slate-300");
+        });
+
+        const activeBtn = document.getElementById(`tab-${category}`);
+        if (activeBtn) {
+          activeBtn.classList.remove("bg-slate-800", "text-slate-300");
+          activeBtn.classList.add("bg-rodocap-brand", "text-white");
+        }
+
+        if (category === "all") {
+          renderProducts(products);
+        } else {
+          const filtered = products.filter((p) => p.category === category);
+          renderProducts(filtered);
+        }
+      }
+
+      // SEARCH FUNCTIONALITY
+      function searchProducts() {
+        const query = document
+          .getElementById("catalog-search")
+          .value.toLowerCase();
+        const filtered = products.filter((p) => {
+          const matchCategory =
+            activeCategory === "all" || p.category === activeCategory;
+          const matchQuery =
+            p.title.toLowerCase().includes(query) ||
+            p.specs.toLowerCase().includes(query) ||
+            p.application.toLowerCase().includes(query);
+          return matchCategory && matchQuery;
+        });
+        renderProducts(filtered);
+      }
+
+      // CART / QUOTE BASKET MANAGEMENT
+      function addToCart(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        const existingItem = cart.find((item) => item.id === productId);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ ...product, quantity: 1 });
+        }
+
+        updateCartUI();
+        showToast(`"${product.title}" adicionado à cotação!`);
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter((item) => item.id !== productId);
+        updateCartUI();
+      }
+
+      function updateQuantity(productId, delta) {
+        const item = cart.find((i) => i.id === productId);
+        if (item) {
+          item.quantity += delta;
+          if (item.quantity <= 0) {
+            removeFromCart(productId);
+          } else {
+            updateCartUI();
+          }
+        }
+      }
+
+      function updateCartUI() {
+        // Count total items
+        const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById("cart-counter").innerText = totalCount;
+
+        const emptyState = document.getElementById("cart-empty-state");
+        const itemsList = document.getElementById("cart-items-list");
+        const formSection = document.getElementById("quote-form-section");
+        const sendBtn = document.getElementById("send-whatsapp-btn");
+
+        if (cart.length === 0) {
+          emptyState.classList.remove("hidden");
+          itemsList.innerHTML = "";
+          formSection.classList.add("hidden");
+          sendBtn.disabled = true;
+        } else {
+          emptyState.classList.add("hidden");
+          formSection.classList.remove("hidden");
+          sendBtn.disabled = false;
+
+          itemsList.innerHTML = cart
+            .map(
+              (item) => `
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <h5 class="text-xs font-bold text-white truncate">${item.title}</h5>
+                            <p class="text-[10px] text-slate-400 truncate">${item.specs}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">-</button>
+                            <span class="text-xs font-bold text-rodocap-gold w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">+</button>
+                            <button onclick="removeFromCart('${item.id}')" class="text-slate-500 hover:text-rose-400 p-1 ml-1">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `,
+            )
+            .join("");
+
+          lucide.createIcons();
+        }
+      }
+
+      // FILIAL SELECTION
+      function updateSelectedFilial(filialName) {
+        selectedFilial = filialName;
+        document.getElementById("active-filial-badge").innerText = filialName;
+        document.getElementById("drawer-filial-name").innerText = filialName;
+      }
+
+      function selectFilialAndNotify(filialName) {
+        updateSelectedFilial(filialName);
+        document.getElementById("quick-filial-select").value = filialName;
+        showToast(`Filial "${filialName}" selecionada para cotação!`);
+      }
+
+      function scrollToProductsAndFilter() {
+        const selectedCategory = document.getElementById(
+          "quick-category-select",
+        ).value;
+        document.getElementById("produtos").scrollIntoView();
+      }
+
+      // DRAWER TOGGLE
+      function toggleCartDrawer() {
+        const drawer = document.getElementById("cart-drawer");
+        const overlay = document.getElementById("cart-drawer-overlay");
+
+        if (drawer.classList.contains("translate-x-full")) {
+          drawer.classList.remove("translate-x-full");
+          overlay.classList.remove("hidden");
+        } else {
+          drawer.classList.add("translate-x-full");
+          overlay.classList.add("hidden");
+        }
+      }
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.toggle("hidden");
+      }
+
+      // TOAST NOTIFICATIONS
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-message").innerText = message;
+
+        toast.classList.remove("translate-y-20", "opacity-0");
+
+        setTimeout(() => {
+          toast.classList.add("translate-y-20", "opacity-0");
+        }, 3000);
+      }
+
+      // WHATSAPP DEEP LINK GENERATOR
+      function sendQuoteToWhatsApp() {
+        if (cart.length === 0) return;
+
+        const buyerName =
+          document.getElementById("buyer-name").value.trim() ||
+          "Cliente Frotista";
+        const buyerPhone =
+          document.getElementById("buyer-phone").value.trim() ||
+          "Não informado";
+
+        let text = `*SOLICITAÇÃO DE COTAÇÃO - RODOCAP PNEUS*\n`;
+        text += `----------------------------------------\n`;
+        text += `📍 *Filial de Destino:* ${selectedFilial}\n`;
+        text += `👤 *Solicitante/Empresa:* ${buyerName}\n`;
+        text += `📞 *Contato:* ${buyerPhone}\n\n`;
+        text += `📦 *ITENS DA COTAÇÃO:*\n`;
+
+        cart.forEach((item, index) => {
+          text += `${index + 1}. *${item.title}* (Qtd: ${item.quantity})\n   - ${item.specs}\n`;
+        });
+
+        text += `\n----------------------------------------\n`;
+        text += `Mensagem enviada através do novo Catálogo Digital Rodocap.`;
+
+        const encodedText = encodeURIComponent(text);
+        const whatsappUrl = `https://wa.me/5567998758004?text=${encodedText}`;
+
+        window.open(whatsappUrl, "_blank");
+      }
+    </script>
+  </body>
+</html>
